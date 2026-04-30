@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1a0a1e" />
+  <title>Happy Birthday 🎂</title>
+
+  <!-- Google Fonts: Cormorant Garamond (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════════
+       LOADER
+  ════════════════════════════════════ -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-petal"></div>
+      <div class="loader-petal"></div>
+      <div class="loader-petal"></div>
+      <div class="loader-petal"></div>
+      <div class="loader-petal"></div>
+      <p class="loader-text">preparing something special…</p>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════
+       PAGE 1 — CAKE INTERACTION
+  ════════════════════════════════════ -->
+  <section id="page1" class="page active">
+
+    <!-- Background particles canvas -->
+    <canvas id="bgCanvas1"></canvas>
+
+    <!-- Falling petals container -->
+    <div id="petals1" class="petals-layer"></div>
+
+    <!-- Header text -->
+    <header class="page1-header">
+      <h1 class="birthday-title">Happy Birthday <span class="emoji-cake">🎂</span></h1>
+      <p class="slice-instruction" id="sliceInstruction">Slice the cake <strong id="slicesLeft">3</strong> times to continue</p>
+    </header>
+
+    <!-- ── Cake Stage ── -->
+    <div id="cakeStage">
+
+      <!-- Sparkle ring around cake -->
+      <div class="sparkle-ring" id="sparkleRing"></div>
+
+      <!-- Cake SVG wrapper (sliceable) -->
+      <div id="cakeWrapper">
+
+        <!-- Candle flames -->
+        <div class="flames-row">
+          <div class="candle-wrap"><div class="candle"></div><div class="flame"><div class="flame-inner"></div></div></div>
+          <div class="candle-wrap"><div class="candle"></div><div class="flame"><div class="flame-inner"></div></div></div>
+          <div class="candle-wrap"><div class="candle"></div><div class="flame"><div class="flame-inner"></div></div></div>
+        </div>
+
+        <!-- Cake body -->
+        <div id="cake" class="cake">
+          <div class="cake-top-tier">
+            <div class="cake-tier-top-surface"></div>
+            <div class="icing-drips">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="cake-tier-body upper"></div>
+          </div>
+          <div class="cake-mid-tier">
+            <div class="cake-tier-top-surface mid-surface"></div>
+            <div class="icing-drips mid-drips">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="cake-tier-body mid"></div>
+          </div>
+          <div class="cake-base-tier">
+            <div class="cake-tier-top-surface base-surface"></div>
+            <div class="icing-drips base-drips">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="cake-tier-body base"></div>
+          </div>
+          <div class="cake-plate"></div>
+
+          <!-- Slice crack overlays (revealed on each slice) -->
+          <div class="slice-crack" id="crack1"></div>
+          <div class="slice-crack" id="crack2"></div>
+          <div class="slice-crack" id="crack3"></div>
+        </div>
+      </div>
+
+      <!-- Knife trail canvas (for slice animation) -->
+      <canvas id="knifeCanvas"></canvas>
+
+      <!-- Cream particles canvas -->
+      <canvas id="creamCanvas"></canvas>
+    </div>
+
+    <!-- Celebration overlay -->
+    <div id="celebrationOverlay" class="hidden">
+      <canvas id="confettiCanvas"></canvas>
+      <div class="celebration-content">
+        <p class="celebration-text">✨ You're in! ✨</p>
+        <button id="continueBtn" class="continue-btn">
+          <span>Continue</span>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ════════════════════════════════════
+       PAGE TRANSITION VEIL
+  ════════════════════════════════════ -->
+  <div id="transitionVeil">
+    <div id="veilPetals"></div>
+  </div>
+
+  <!-- ════════════════════════════════════
+       PAGE 2 — BIRTHDAY MEMORY
+  ════════════════════════════════════ -->
+  <section id="page2" class="page">
+
+    <!-- Background canvas -->
+    <canvas id="bgCanvas2"></canvas>
+
+    <!-- Falling petals layer -->
+    <div id="petals2" class="petals-layer"></div>
+
+    <!-- Music toggle button -->
+    <button id="musicBtn" class="music-btn" aria-label="Toggle music">
+      <div class="music-icon" id="musicIcon">
+        <!-- Speaker + wave lines (SVG) -->
+        <svg id="musicPlayIcon" viewBox="0 0 24 24" fill="none">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <svg id="musicMuteIcon" viewBox="0 0 24 24" fill="none" class="hidden">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <line x1="23" y1="9" x2="17" y2="15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="17" y1="9" x2="23" y2="15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </button>
+
+    <!-- ───────────────────────────────
+         AUDIO — replace src with your file
+    ─────────────────────────────────── -->
+    <audio id="bgMusic" loop>
+      <source src="assets/birthday-music.mp3" type="audio/mpeg" />
+      <!-- Fallback: assets/birthday-music.ogg -->
+    </audio>
+
+    <!-- Main content -->
+    <main class="page2-content">
+
+      <!-- Photo Frame -->
+      <div class="photo-frame-wrap" id="photoFrameWrap">
+        <div class="photo-frame">
+          <div class="frame-flowers">
+            <!-- SVG flower corners -->
+            <svg class="frame-flower tl" viewBox="0 0 80 80"><g><circle cx="40" cy="40" r="8" fill="#f9c6d0"/><ellipse cx="40" cy="22" rx="7" ry="14" fill="#f9c6d0" opacity=".8"/><ellipse cx="40" cy="58" rx="7" ry="14" fill="#f9c6d0" opacity=".8"/><ellipse cx="22" cy="40" rx="14" ry="7" fill="#f9c6d0" opacity=".8"/><ellipse cx="58" cy="40" rx="14" ry="7" fill="#f9c6d0" opacity=".8"/><ellipse cx="28" cy="28" rx="7" ry="14" fill="#f9c6d0" opacity=".6" transform="rotate(45 28 28)"/><ellipse cx="52" cy="52" rx="7" ry="14" fill="#f9c6d0" opacity=".6" transform="rotate(45 52 52)"/><ellipse cx="52" cy="28" rx="7" ry="14" fill="#f9c6d0" opacity=".6" transform="rotate(-45 52 28)"/><ellipse cx="28" cy="52" rx="7" ry="14" fill="#f9c6d0" opacity=".6" transform="rotate(-45 28 52)"/><circle cx="40" cy="40" r="6" fill="#fce4ec"/></g></svg>
+            <svg class="frame-flower tr" viewBox="0 0 80 80"><g><circle cx="40" cy="40" r="8" fill="#f9c6d0"/><ellipse cx="40" cy="22" rx="7" ry="14" fill="#f9c6d0" opacity=".8"/><ellipse cx="40" cy="58" rx="7" ry="14" fill="#f9c6d0" opacity=".8"/><ellipse cx="22" cy="40" rx="14" ry="7" fill="#f9c6d0" opacity=".8"/><ellipse cx="58" cy="40" rx="14" ry="7" fill="#f9c6d0" opacity=".8"/><ellipse cx="28" cy="28" rx="7" ry="14" fill="#f9c6d0" opacity=".6" transform="rotate(45 28 28)"/><ellipse cx="52" cy="52" rx="7" ry="14" fill="#f9c6d0" opacity=".6" transform="rotate(45 52 52)"/><ellipse cx="52" cy="28" rx="7" ry="14" fill="#f9c6d0" opacity=".6" transform="rotate(-45 52 28)"/><ellipse cx="28" cy="52" rx="7" ry="14" fill="#f9c6d0" opacity=".6" transform="rotate(-45 28 52)"/><circle cx="40" cy="40" r="6" fill="#fce4ec"/></g></svg>
+            <svg class="frame-flower bl" viewBox="0 0 80 80"><g><circle cx="40" cy="40" r="8" fill="#f9c6d0"/><ellipse cx="40" cy="22" rx="7" ry="14" fill="#f9c6d0" opacity=".8"/><ellipse cx="40" cy="58" rx="7" ry="14" fill="#f9c6d0" opacity=".8"/><ellipse cx="22" cy="40" rx="14" ry="7" fill="#f9c6d0" opacity=".8"/><ellipse cx="58" cy="40" rx="14" ry="7" fill="#f9c6d0" opacity=".8"/><ellipse cx="28" cy="28" rx="7" ry="14" fill="#f9c6d0" opacity=".6" transform="rotate(45 28 28)"/><ellipse cx="52" cy="52" rx="7" ry="14" fill="#f9c6d0" opacity=".6" transform="rotate(45 52 52)"/><ellipse cx="52" cy="28" rx="7" ry="14" fill="#f9c6d0" opacity=".6" transform="rotate(-45 52 28)"/><ellipse cx="28" cy="52" rx="7" ry="14" fill="#f9c6d0" opacity=".6" transform="rotate(-45 28 52)"/><circle cx="40" cy="40" r="6" fill="#fce4ec"/></g></svg>
+            <svg class="frame-flower br" viewBox="0 0 80 80"><g><circle cx="40" cy="40" r="8" fill="#f9c6d0"/><ellipse cx="40" cy="22" rx="7" ry="14" fill="#f9c6d0" opacity=".8"/><ellipse cx="40" cy="58" rx="7" ry="14" fill="#f9c6d0" opacity=".8"/><ellipse cx="22" cy="40" rx="14" ry="7" fill="#f9c6d0" opacity=".8"/><ellipse cx="58" cy="40" rx="14" ry="7" fill="#f9c6d0" opacity=".8"/><ellipse cx="28" cy="28" rx="7" ry="14" fill="#f9c6d0" opacity=".6" transform="rotate(45 28 28)"/><ellipse cx="52" cy="52" rx="7" ry="14" fill="#f9c6d0" opacity=".6" transform="rotate(45 52 52)"/><ellipse cx="52" cy="28" rx="7" ry="14" fill="#f9c6d0" opacity=".6" transform="rotate(-45 52 28)"/><ellipse cx="28" cy="52" rx="7" ry="14" fill="#f9c6d0" opacity=".6" transform="rotate(-45 28 52)"/><circle cx="40" cy="40" r="6" fill="#fce4ec"/></g></svg>
+          </div>
+
+          <!-- ───────────────────────────────
+               PHOTO — replace with your image
+          ─────────────────────────────────── -->
+          <div class="photo-inner">
+            <img
+              src="assets/her-photo.jpg"
+              alt="Birthday girl"
+              class="friend-photo"
+              onerror="this.style.display='none'; this.parentElement.classList.add('no-photo')"
+            />
+            <div class="photo-placeholder">
+              <span>🌸</span>
+              <p>Place her photo here</p>
+              <small>assets/her-photo.jpg</small>
+            </div>
+          </div>
+
+          <!-- Glow ring -->
+          <div class="frame-glow-ring"></div>
+        </div>
+      </div>
+
+      <!-- Birthday message -->
+      <div class="message-block" id="messageBlock">
+
+        <!-- ── CUSTOMISE: Change name below ── -->
+        <h2 class="birthday-name">Happy Birthday <em>Sana</em> 💖</h2>
+
+        <!-- ── CUSTOMISE: Change message below ── -->
+        <div class="birthday-lines">
+          <p class="line line1">May your smile always shine this beautifully.</p>
+          <p class="line line2">Wishing you happiness, peace, and endless success.</p>
+          <p class="line line3">Stay amazing forever ✨</p>
+        </div>
+
+        <div class="bottom-flourish">
+          <span class="flourish-petal">🌸</span>
+          <span class="flourish-heart">♡</span>
+          <span class="flourish-petal">🌸</span>
+        </div>
+      </div>
+
+    </main>
+
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
